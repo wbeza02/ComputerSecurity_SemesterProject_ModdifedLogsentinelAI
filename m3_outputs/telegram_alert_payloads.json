@@ -1,0 +1,20 @@
+[
+  {
+    "endpoint": "https://api.telegram.org/bot<REDACTED>/sendMessage",
+    "timeout": 5,
+    "payload": {
+      "chat_id": "<REDACTED_CHAT_ID>",
+      "text": "\ud83d\udea8 **LOGSENTINEL AI - SECURITY ALERT** \ud83d\udea8\n\u2022 **Event:** SQL_INJECTION_ATTEMPT\n\u2022 **Source IP:** 192.0.2.45\n\u2022 **Description:** SQL injection probe detected in HTTP login parameter.",
+      "parse_mode": "Markdown"
+    }
+  },
+  {
+    "endpoint": "https://api.telegram.org/bot<REDACTED>/sendMessage",
+    "timeout": 5,
+    "payload": {
+      "chat_id": "<REDACTED_CHAT_ID>",
+      "text": "\ud83d\udea8 **LOGSENTINEL AI - SECURITY ALERT** \ud83d\udea8\n\u2022 **Event:** SSH_BRUTE_FORCE\n\u2022 **Source IP:** 198.51.100.23\n\u2022 **Description:** Repeated failed SSH authentication attempts for invalid user root.",
+      "parse_mode": "Markdown"
+    }
+  }
+]

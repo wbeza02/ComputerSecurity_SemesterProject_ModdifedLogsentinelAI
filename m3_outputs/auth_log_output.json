@@ -1,1 +1,357 @@
-[]
+[
+  [
+    1421
+  ],
+  [
+    1421
+  ],
+  {
+    "summary": "Security Analysis of Linux Authentication Logs",
+    "events": [
+      {
+        "event_type": "Failed Password Attempt",
+        "severity": "LOW",
+        "related_logs": [
+          "Failed password for invalid user 'testuser' from 192.168.1.107 port 54321"
+        ],
+        "description": "Failed password attempt from an unknown user with an invalid password attempt",
+        "confidence_score": 20,
+        "source_ips": [
+          "192.168.1.107"
+        ],
+        "target_user": "testuser",
+        "attack_patterns": [
+          "SSH_BRUTE_FORCE"
+        ],
+        "recommended_actions": [
+          "Review the system logs for potential brute force attempts and implement additional security measures such as multi-factor authentication"
+        ],
+        "requires_human_review": false
+      },
+      {
+        "event_type": "Unauthorized Root Access Attempt",
+        "severity": "MEDIUM",
+        "related_logs": [
+          "Failed password for root user from 192.168.1.107 port 54321"
+        ],
+        "description": "Attempted unauthorized root access from an unknown user",
+        "confidence_score": 40,
+        "source_ips": [
+          "192.168.1.107"
+        ],
+        "target_user": "root",
+        "attack_patterns": [
+          "SSH_BRUTE_FORCE"
+        ],
+        "recommended_actions": [
+          "Review the system logs for potential brute force attempts and implement additional security measures such as multi-factor authentication"
+        ],
+        "requires_human_review": false
+      },
+      {
+        "event_type": "Successful Login Attempt",
+        "severity": "HIGH",
+        "related_logs": [
+          "Accepted password for user 'admin' from 192.168.1.107 port 54321"
+        ],
+        "description": "Successful login attempt from an unknown user",
+        "confidence_score": 80,
+        "source_ips": [
+          "192.168.1.107"
+        ],
+        "target_user": "admin",
+        "attack_patterns": [
+          "SSH_BRUTE_FORCE"
+        ],
+        "recommended_actions": [
+          "Review the system logs for potential brute force attempts and implement additional security measures such as multi-factor authentication"
+        ],
+        "requires_human_review": false
+      },
+      {
+        "event_type": "Failed SSH Brute Force Attempt",
+        "severity": "LOW",
+        "related_logs": [
+          "Failed SSH brute force attempt from 192.168.1.107 port 54321"
+        ],
+        "description": "Failed SSH brute force attempt from an unknown user",
+        "confidence_score": 20,
+        "source_ips": [
+          "192.168.1.107"
+        ],
+        "target_user": "unknown",
+        "attack_patterns": [
+          "SSH_BRUTE_FORCE"
+        ],
+        "recommended_actions": [
+          "Review the system logs for potential brute force attempts and implement additional security measures such as multi-factor authentication"
+        ],
+        "requires_human_review": false
+      },
+      {
+        "event_type": "Successful SSH Login Attempt",
+        "severity": "HIGH",
+        "related_logs": [
+          "Accepted SSH login attempt from 192.168.1.107 port 54321"
+        ],
+        "description": "Successful SSH login attempt from an unknown user",
+        "confidence_score": 80,
+        "source_ips": [
+          "192.168.1.107"
+        ],
+        "target_user": "unknown",
+        "attack_patterns": [
+          "SSH_BRUTE_FORCE"
+        ],
+        "recommended_actions": [
+          "Review the system logs for potential brute force attempts and implement additional security measures such as multi-factor authentication"
+        ],
+        "requires_human_review": false
+      }
+    ],
+    "statistics": {
+      "total_log_entries": 5,
+      "unique_ips": 1,
+      "failed_attempts_count": 3
+    },
+    "highest_severity": "HIGH",
+    "requires_immediate_attention": false
+  },
+  {
+    "@chunk_analysis_start_utc": "2026-12-02T02:54:19Z",
+    "@chunk_analysis_end_utc": "2026-12-02T02:56:34Z",
+    "@chunk_analysis_elapsed_time": 135,
+    "@processing_result": "failed",
+    "@error_type": "processing_error",
+    "@error_message": "5 validation errors for LogAnalysis\nevents.0.confidence_score\n  Input should be less than or equal to 1 [type=less_than_equal, input_value=20, input_type=int]\n    For further information visit https:/",
+    "@chunk_id": 1,
+    "@log_count": 2,
+    "@processing_mode": "batch",
+    "@llm_provider": "ollama",
+    "@llm_model": "qwen2.5:1.5b",
+    "@timestamp": "2026-12-02T02:56:34.989395",
+    "@log_type": "auth_log",
+    "@document_id": "auth_log_20261202_025634_989378_chunk_1",
+    "@host": {
+      "hostname": "VM",
+      "ip_addresses": [
+        "10.0.2.15/24",
+        "172.17.0.1/16"
+      ]
+    }
+  },
+  [
+    1421
+  ],
+  [
+    1421
+  ],
+  {
+    "summary": "Security Analysis of Linux Authentication Logs",
+    "events": [
+      {
+        "event_type": "Failed Password Attempt",
+        "severity": "LOW",
+        "related_logs": [
+          "Failed password for invalid user 'invaliduser' from 192.168.1.100 port 49152 ssh2",
+          "Failed password for invalid user 'invaliduser' from 192.168.1.101 port 49152 ssh2"
+        ],
+        "description": "Failed password attempts from an invalid user on two different IP addresses.",
+        "confidence_score": 3,
+        "source_ips": [
+          "192.168.1.100",
+          "192.168.1.101"
+        ],
+        "target_user": "invaliduser",
+        "attack_patterns": [
+          "SSH_BRUTE_FORCE"
+        ],
+        "recommended_actions": [
+          "Review the system logs for the source IP addresses and target usernames.",
+          "Implement stricter password policies and monitor for unusual activity."
+        ],
+        "requires_human_review": false
+      },
+      {
+        "event_type": "Unauthorized Root Access Attempt",
+        "severity": "MEDIUM",
+        "related_logs": [
+          "Failed password for invalid user 'invaliduser' from 192.168.1.100 port 49152 ssh2",
+          "Failed password for invalid user 'invaliduser' from 192.168.1.101 port 49152 ssh2"
+        ],
+        "description": "Unauthorized root access attempt from two different IP addresses.",
+        "confidence_score": 5,
+        "source_ips": [
+          "192.168.1.100",
+          "192.168.1.101"
+        ],
+        "target_user": "root",
+        "attack_patterns": [
+          "UNAUTHORIZED_ROOT"
+        ],
+        "recommended_actions": [
+          "Review the system logs for the source IP addresses and target usernames.",
+          "Implement stricter access controls and monitor for unusual activity."
+        ],
+        "requires_human_review": false
+      },
+      {
+        "event_type": "Successful Login Attempt",
+        "severity": "HIGH",
+        "related_logs": [
+          "Failed password for invalid user 'invaliduser' from 192.168.1.100 port 49152 ssh2",
+          "Failed password for invalid user 'invaliduser' from 192.168.1.101 port 49152 ssh2"
+        ],
+        "description": "Successful login attempt from two different IP addresses.",
+        "confidence_score": 7,
+        "source_ips": [
+          "192.168.1.100",
+          "192.168.1.101"
+        ],
+        "target_user": "invaliduser",
+        "attack_patterns": [
+          "SSH_BRUTE_FORCE"
+        ],
+        "recommended_actions": [
+          "Review the system logs for the source IP addresses and target usernames.",
+          "Implement stricter password policies and monitor for unusual activity."
+        ],
+        "requires_human_review": false
+      }
+    ],
+    "statistics": {
+      "total_log_entries": 3,
+      "unique_ips": 2,
+      "failed_attempts_count": 3
+    },
+    "highest_severity": "MEDIUM",
+    "requires_immediate_attention": false
+  },
+  {
+    "@chunk_analysis_start_utc": "2026-12-02T02:56:37Z",
+    "@chunk_analysis_end_utc": "2026-12-02T02:58:14Z",
+    "@chunk_analysis_elapsed_time": 97,
+    "@processing_result": "failed",
+    "@error_type": "processing_error",
+    "@error_message": "3 validation errors for LogAnalysis\nevents.0.confidence_score\n  Input should be less than or equal to 1 [type=less_than_equal, input_value=3, input_type=int]\n    For further information visit https://",
+    "@chunk_id": 1,
+    "@log_count": 2,
+    "@processing_mode": "batch",
+    "@llm_provider": "ollama",
+    "@llm_model": "qwen2.5:1.5b",
+    "@timestamp": "2026-12-02T02:58:14.792567",
+    "@log_type": "auth_log",
+    "@document_id": "auth_log_20261202_025814_792554_chunk_1",
+    "@host": {
+      "hostname": "VM",
+      "ip_addresses": [
+        "10.0.2.15/24",
+        "172.17.0.1/16"
+      ]
+    }
+  },
+  [
+    1421
+  ],
+  [
+    1421
+  ],
+  {
+    "summary": "Security Analysis of Linux Authentication Logs",
+    "events": [
+      {
+        "event_type": "Failed Password Attempt",
+        "severity": "LOW",
+        "related_logs": [
+          "Failed login attempt from 192.168.1.100 with username 'user1' and password 'password123'"
+        ],
+        "description": "A failed login attempt was detected from an unknown source IP with a weak password.",
+        "confidence_score": 20,
+        "source_ips": [
+          "192.168.1.100"
+        ],
+        "target_user": "user1",
+        "attack_patterns": [
+          "SSH_BRUTE_FORCE"
+        ],
+        "recommended_actions": [
+          "Change the password immediately",
+          "Monitor the source IP for further attempts"
+        ],
+        "requires_human_review": false
+      },
+      {
+        "event_type": "Unauthorized Root Access Attempt",
+        "severity": "MEDIUM",
+        "related_logs": [
+          "Attempted root login from 192.168.1.101 with username 'user2' and password 'password456'"
+        ],
+        "description": "A root login attempt was detected from an unknown source IP with a weak password.",
+        "confidence_score": 30,
+        "source_ips": [
+          "192.168.1.101"
+        ],
+        "target_user": "user2",
+        "attack_patterns": [
+          "SSH_BRUTE_FORCE"
+        ],
+        "recommended_actions": [
+          "Change the password immediately",
+          "Monitor the source IP for further attempts"
+        ],
+        "requires_human_review": false
+      },
+      {
+        "event_type": "Successful Login Attempt",
+        "severity": "HIGH",
+        "related_logs": [
+          "Successful login attempt from 192.168.1.102 with username 'admin' and password 'admin123'"
+        ],
+        "description": "A successful login attempt was detected from an unknown source IP with a strong password.",
+        "confidence_score": 80,
+        "source_ips": [
+          "192.168.1.102"
+        ],
+        "target_user": "admin",
+        "attack_patterns": [
+          "SSH_BRUTE_FORCE"
+        ],
+        "recommended_actions": [
+          "Change the password immediately",
+          "Monitor the source IP for further attempts"
+        ],
+        "requires_human_review": false
+      }
+    ],
+    "statistics": {
+      "total_log_entries": 3,
+      "unique_ips": 3,
+      "failed_attempts_count": 1
+    },
+    "highest_severity": "MEDIUM",
+    "requires_immediate_attention": true
+  },
+  {
+    "@chunk_analysis_start_utc": "2026-12-02T02:58:16Z",
+    "@chunk_analysis_end_utc": "2026-12-02T02:59:28Z",
+    "@chunk_analysis_elapsed_time": 72,
+    "@processing_result": "failed",
+    "@error_type": "processing_error",
+    "@error_message": "3 validation errors for LogAnalysis\nevents.0.confidence_score\n  Input should be less than or equal to 1 [type=less_than_equal, input_value=20, input_type=int]\n    For further information visit https:/",
+    "@chunk_id": 1,
+    "@log_count": 2,
+    "@processing_mode": "batch",
+    "@llm_provider": "ollama",
+    "@llm_model": "qwen2.5:1.5b",
+    "@timestamp": "2026-12-02T02:59:28.881442",
+    "@log_type": "auth_log",
+    "@document_id": "auth_log_20261202_025928_881430_chunk_1",
+    "@host": {
+      "hostname": "VM",
+      "ip_addresses": [
+        "10.0.2.15/24",
+        "172.17.0.1/16"
+      ]
+    }
+  }
+]
