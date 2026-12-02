@@ -1,0 +1,86 @@
+======================================================================
+LogSentinelAI - HTTPD Access Log Analysis (Batch Mode)
+======================================================================
+Files to process: 1
+  1. ./sample-logs/access-10k.log
+Access mode:       LOCAL
+Total files:       1
+Chunk size:        10
+Response language: english
+LLM Provider:      ollama
+LLM Model:         qwen2.5:1.5b
+======================================================================
+
+📁 Processing file 1/1: ./sample-logs/access-10k.log
+
+[LLM Prompt Submitted]
+--------------------------------------------------
+Expert HTTP access log security analyst. Analyze the provided log data for security events and anomalies.
+
+LOG PARSING CRITICAL:
+- Each log entry may be single line OR multiple lines forming one complete log event
+- FIRST identify and separate individual log entries based on log format patterns
+- Analyze each separated log entry independently  
+- Group related log entries only if they represent the same security event
+
+THREAT ASSESSMENT:
+- LEGITIMATE: Search engines, CDNs, normal browsing, static resources (CSS/JS/images)
+- SUSPICIOUS: SQL injection, XSS, path traversal, coordinated attacks, exploitation attempts
+- NORMAL WEB CONTEXT: Single page = 10-100+ requests (HTML/CSS/JS/images/fonts/favicon/robots.txt)
+
+SEVERITY (threat-focused):
+- CRITICAL: Active exploitation attempts, SQL injection with union/select, RCE patterns, admin panel brute force, sensitive file access (/etc/passwd, config files), etc security attacks
+- HIGH: Clear attack campaigns, multiple injection attempts, directory traversal, XSS with script tags, coordinated scanning
+- MEDIUM: Suspicious patterns requiring investigation, reconnaissance attempts
+- LOW: Minor anomalies in normal traffic, isolated suspicious requests
+- INFO: Normal operations with monitoring value (search engine bots, routine browsing, static resources, single 404s, expected traffic patterns)
+
+MANDATORY EVENT CREATION RULES:
+- NEVER LEAVE events ARRAY EMPTY - This is strictly forbidden.
+- ALWAYS create at least 1 event per chunk, even for completely normal traffic chunk.
+- For normal traffic chunk: Create INFO level events that document traffic patterns, IP addresses, and geographic information.
+- Every event MUST include complete source_ips list with ALL unique IPs found in the logs.
+
+IP ADDRESS AND GEOIP REQUIREMENTS:
+- ALWAYS extract and list ALL unique source IP addresses in source_ips field.
+- Include destination server IP in description when available.
+- For INFO events about normal traffic, document geographic patterns and IP distribution.
+- Even routine browsing events must capture complete IP information for monitoring purposes.
+
+KEY RULES:
+- Search engine bots (Googlebot, Bingbot, AhrefsBot) = INFO level (but MUST create event).
+- Normal user browsing patterns = INFO level (but MUST create event).
+- Multiple static resource requests from same User-Agent = INFO level (but MUST create event).
+- Single 404 errors = INFO level (but MUST create event).
+- For normal traffic INFO events: Include descriptions like "Normal web browsing activity from X unique IPs including geographic distribution analysis".
+- MANDATORY: If no security concerns found, create comprehensive INFO event summarizing:
+  * Traffic volume and patterns
+  * Complete list of source IPs with geographic analysis
+  * Response code distribution
+  * User-Agent patterns
+  * Resource access patterns
+    - description: For higher severity, provide as much detail as possible: criteria, rationale, impact, cause, and expected consequences. For INFO level, provide comprehensive traffic analysis including IP geographic patterns.
+    - recommended_actions: For each action, explain the reason, purpose, expected effect, impact, and, if possible, both best and alternative options. Each recommended_action must include concrete commands, procedures, and timelines.
+- DETAILED recommended_actions with specific commands/procedures/timelines.
+- confidence_score: decimal 0.0-1.0 (NOT percentage).
+
+STATISTICS (calculate from actual logs):
+total_requests, unique_ips, error_rate (decimal).
+
+LANGUAGE RULES:
+- Write any descriptions or techniques, summary in english.
+
+JSON schema: {'$defs': {'AttackType': {'enum': ['BRUTE_FORCE', 'SQL_INJECTION', 'XSS', 'FILE_INCLUSION', 'COMMAND_INJECTION', 'PRIVILEGE_ESCALATION', 'UNKNOWN'], 'title': 'AttackType', 'type': 'string'}, 'SecurityEvent': {'properties': {'event_type': {'description': 'Security event type', 'title': 'Event Type', 'type': 'string'}, 'severity': {'$ref': '#/$defs/SeverityLevel'}, 'related_logs': {'description': 'Original log lines that triggered this event - include exact unmodified log entries from the source data (at least one required)', 'items': {'type': 'string'}, 'minItems': 1, 'title': 'Related Logs', 'type': 'array'}, 'description': {'description': 'Detailed event description, including a brief summary of region statistics for related logs', 'title': 'Description', 'type': 'string'}, 'confidence_score': {'description': 'Confidence level (0.0-1.0)', 'maximum': 1.0, 'minimum': 0.0, 'title': 'Confidence Score', 'type': 'number'}, 'url_pattern': {'description': 'Related URL pattern', 'title': 'Url Pattern', 'type': 'string'}, 'http_method': {'description': 'HTTP method', 'title': 'Http Method', 'type': 'string'}, 'source_ips': {'description': 'Complete list of ALL source IP addresses found in this chunk - NEVER leave empty', 'items': {'type': 'string'}, 'title': 'Source Ips', 'type': 'array'}, 'response_codes': {'description': 'Response code list', 'items': {'type': 'string'}, 'title': 'Response Codes', 'type': 'array'}, 'attack_patterns': {'description': 'Detected attack patterns', 'items': {'$ref': '#/$defs/AttackType'}, 'title': 'Attack Patterns', 'type': 'array'}, 'recommended_actions': {'description': 'Recommended actions', 'items': {'type': 'string'}, 'title': 'Recommended Actions', 'type': 'array'}, 'requires_human_review': {'description': 'Whether human review is required', 'title': 'Requires Human Review', 'type': 'boolean'}}, 'required': ['event_type', 'severity', 'related_logs', 'description', 'confidence_score', 'url_pattern', 'http_method', 'source_ips', 'response_codes', 'attack_patterns', 'recommended_actions', 'requires_human_review'], 'title': 'SecurityEvent', 'type': 'object'}, 'SeverityLevel': {'enum': ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'INFO'], 'title': 'SeverityLevel', 'type': 'string'}, 'Statistics': {'properties': {'total_requests': {'description': 'Total number of requests', 'title': 'Total Requests', 'type': 'integer'}, 'unique_ips': {'description': 'Number of unique IPs', 'title': 'Unique Ips', 'type': 'integer'}, 'error_rate': {'description': 'Error rate (0.0-1.0)', 'title': 'Error Rate', 'type': 'number'}, 'response_code_dist': {'description': 'Response code distribution as "CODE:COUNT" pairs (e.g., ["200:150", "404:10", "500:2"])', 'items': {'type': 'string'}, 'title': 'Response Code Dist', 'type': 'array'}}, 'required': ['total_requests', 'unique_ips', 'error_rate', 'response_code_dist'], 'title': 'Statistics', 'type': 'object'}}, 'properties': {'summary': {'description': 'Analysis summary including IP patterns and geographic distribution', 'title': 'Summary', 'type': 'string'}, 'events': {'description': "List of events - MUST NEVER BE EMPTY. Always create at least one INFO event with 'No significant issues detected' if no problems found", 'items': {'$ref': '#/$defs/SecurityEvent'}, 'minItems': 1, 'title': 'Events', 'type': 'array'}, 'statistics': {'$ref': '#/$defs/Statistics'}, 'highest_severity': {'anyOf': [{'$ref': '#/$defs/SeverityLevel'}, {'type': 'null'}], 'description': 'Highest severity level of detected events (null if no events)'}, 'requires_immediate_attention': {'description': 'Requires immediate attention', 'title': 'Requires Immediate Attention', 'type': 'boolean'}}, 'required': ['summary', 'events', 'statistics', 'highest_severity', 'requires_immediate_attention'], 'title': 'LogAnalysis', 'type': 'object'}
+
+<LOGS BEGIN>
+54.36.149.41 - - [22/Jan/2019:03:56:14 +0330] "GET /filter/27|13%20%D9%85%DA%AF%D8%A7%D9%BE%DB%8C%DA%A9%D8%B3%D9%84,27|%DA%A9%D9%85%D8%AA%D8%B1%20%D8%A7%D8%B2%205%20%D9%85%DA%AF%D8%A7%D9%BE%DB%8C%DA%A9%D8%B3%D9%84,p53 HTTP/1.1" 200 30577 "-" "Mozilla/5.0 (compatible; AhrefsBot/6.1; +http://ahrefs.com/robot/)" "-"
+31.56.96.51 - - [22/Jan/2019:03:56:16 +0330] "GET /image/60844/productModel/200x200 HTTP/1.1" 200 5667 "https://www.zanbil.ir/m/filter/b113" "Mozilla/5.0 (Linux; Android 6.0; ALE-L21 Build/HuaweiALE-L21) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.158 Mobile Safari/537.36" "-"
+31.56.96.51 - - [22/Jan/2019:03:56:16 +0330] "GET /image/61474/productModel/200x200 HTTP/1.1" 200 5379 "https://www.zanbil.ir/m/filter/b113" "Mozilla/5.0 (Linux; Android 6.0; ALE-L21 Build/HuaweiALE-L21) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.158 Mobile Safari/537.36" "-"
+40.77.167.129 - - [22/Jan/2019:03:56:17 +0330] "GET /image/14925/productModel/100x100 HTTP/1.1" 200 1696 "-" "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)" "-"
+91.99.72.15 - - [22/Jan/2019:03:56:17 +0330] "GET /product/31893/62100/%D8%B3%D8%B4%D9%88%D8%A7%D8%B1-%D8%AE%D8%A7%D9%86%DA%AF%DB%8C-%D9%BE%D8%B1%D9%86%D8%B3%D9%84%DB%8C-%D9%85%D8%AF%D9%84-PR257AT HTTP/1.1" 200 41483 "-" "Mozilla/5.0 (Windows NT 6.2; Win64; x64; rv:16.0)Gecko/16.0 Firefox/16.0" "-"
+40.77.167.129 - - [22/Jan/2019:03:56:17 +0330] "GET /image/23488/productModel/150x150 HTTP/1.1" 200 2654 "-" "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)" "-"
+40.77.167.129 - - [22/Jan/2019:03:56:18 +0330] "GET /image/45437/productModel/150x150 HTTP/1.1" 200 3688 "-" "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)" "-"
+40.77.167.129 - - [22/Jan/2019:03:56:18 +0330] "GET /image/576/article/100x100 HTTP/1.1" 200 14776 "-" "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)" "-"
+66.249.66.194 - - [22/Jan/2019:03:56:18 +0330] "GET /filter/b41,b665,c150%7C%D8%A8%D8%AE%D8%A7%D8%B1%D9%BE%D8%B2,p56 HTTP/1.1" 200 34277 "-" "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "-"
+40.77.167.129 - - [22/Jan/2019:03:56:18 +0330] "GET /image/57710/productModel/100x100 HTTP/1.1" 200 1695 "-" "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)" "-"
+<LOGS END>
